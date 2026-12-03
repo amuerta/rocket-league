@@ -7,3 +7,4 @@ bin/*
 *id_ed*
 .luacov
 .luacov.stats.out
+mutants/
