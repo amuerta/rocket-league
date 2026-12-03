@@ -1,0 +1,58 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: perf/stress.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 2m0s max duration (incl. graceful stop):
+              * default: Up to 1000 looping VUs for 1m30s over 5 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+<
+running (1m24.6s), 0556/1000 VUs, 181986 complete and 0 interrupted iterations
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=570.64ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 192990  2144.292088/s
+    checks_succeeded...: 100.00% 192990 out of 192990
+    checks_failed......: 0.00%   0 out of 192990
+
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=249.15ms min=402.33µs med=165.43ms max=781.57ms p(90)=525.38ms p(95)=570.64ms
+      { expected_response:true }...: avg=249.15ms min=402.33µs med=165.43ms max=781.57ms p(90)=525.38ms p(95)=570.64ms
+    http_req_failed................: 0.00%  0 out of 192990
+    http_reqs......................: 192990 2144.292088/s
+
+    EXECUTION
+    iteration_duration.............: avg=249.22ms min=448.84µs med=165.49ms max=781.65ms p(90)=525.44ms p(95)=570.71ms
+    iterations.....................: 192990 2144.292088/s
+    vus............................: 6      min=6           max=999 
+    vus_max........................: 1000   min=1000        max=1000
+
+    NETWORK
+    data_received..................: 28 MB  314 kB/s
+    data_sent......................: 32 MB  353 kB/s
+
+
+
+
+running (1m30.0s), 0000/1000 VUs, 192990 complete and 0 interrupted iterations
+default ✓ [===============] 0000/1000 VUs  1m30s
+ERRO[0090] thresholds on metrics 'http_req_duration' have been crossed 

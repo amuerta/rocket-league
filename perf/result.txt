@@ -1,0 +1,49 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: perf/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 2m0s max duration (incl. graceful stop):
+              * default: Up to 50 looping VUs for 1m30s over 5 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=20.76ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 240425  2671.375567/s
+    checks_succeeded...: 100.00% 240425 out of 240425
+    checks_failed......: 0.00%   0 out of 240425
+
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=9.92ms min=385.72µs med=6.23ms max=50.84ms p(90)=19.44ms p(95)=20.76ms
+      { expected_response:true }...: avg=9.92ms min=385.72µs med=6.23ms max=50.84ms p(90)=19.44ms p(95)=20.76ms
+    http_req_failed................: 0.00%  0 out of 240425
+    http_reqs......................: 240425 2671.375567/s
+
+    EXECUTION
+    iteration_duration.............: avg=9.97ms min=426.48µs med=6.28ms max=50.9ms  p(90)=19.49ms p(95)=20.81ms
+    iterations.....................: 240425 2671.375567/s
+    vus............................: 1      min=1           max=50
+    vus_max........................: 50     min=50          max=50
+
+    NETWORK
+    data_received..................: 35 MB  391 kB/s
+    data_sent......................: 40 MB  440 kB/s
