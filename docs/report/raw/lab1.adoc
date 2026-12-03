@@ -1,0 +1,98 @@
+= Лабораторна робота 1
+
+== Інформація
+
+. **Роботу виконав студент ІПЗм-26 Шпак. М. Р.**
+. Нікнейм на Github - "amuerta"
+
+
+== Постанова задачі
+
+. Створити репозиторій git та навчитись користуватись GitHub.
+. Налаштувати репозиторій для безпечної роботи через SSH.
+. Створити "основу" для "проекту".
+. Додати Контрибютерів.
+. Налаштувати безпечний репозиторій.
+. Створити Github Issue та Github PR.
+. Перевірити незахищений репозиторій через "Тест на Імпостора".
+
+NOTE: Так як ці лабораторні були орієнтовані на створення якогось проекту в кінці за варіантом то їх структура потребувала б написання проекту, але в міру потребу частково виконання робіт через малу кількість годин світла то роботи були виконані в стилі "демонстаційного" проекту. Тобто створений проект не вирішує ніяких проблеми і не має точно-описаних вимог, та існує виключно для практики використання ПЗ для тестування та менеджменту проектів (git). Це повідомлення дубльовано в кожному звіті.
+
+IMPORTANT: Мені не було з ким виконувати парну частину завдання, а налаштування репозиторію вимагають 1 колаборатора для затверження PR. https://github.com/orgs/community/discussions/6292[GITHUB НЕ ДОЗВОЛЯЄ ДАВАТИ ЗГОДУ НА MERGE ЯКЩО ВИ Є АВТОР, НАВІСТЬ ЯКЩО ВИ ВЛАСНИК РЕПОЗИТОРІЮ]. Щоб не змінювати наалштування я просто залишив гілки як є, їх можна переглянути для кожної ЛБ.
+
+== Виконання
+
+=== 1. Створення репозиторію
+
+Я вже маю досвід простого використання git для власних проектів. 
+Тому тут не буде багато текстових коментарів, просто знімки екрану з кроками виконання.
+
+image::/home/amuerta/screenshots/screenshot_027[] 
+image::/home/amuerta/screenshots/screenshot_028[]
+image::/home/amuerta/screenshots/screenshot_029[]
+image::/home/amuerta/screenshots/screenshot_030[]
+image::/home/amuerta/screenshots/screenshot_031[]
+image::/home/amuerta/screenshots/screenshot_032[]
+image::/home/amuerta/screenshots/screenshot_033[]
+image::/home/amuerta/screenshots/screenshot_034[]
+
+Далі Я додав файли які потребувала умова завдання.
+
+image::/home/amuerta/screenshots/screenshot_035[]
+image::/home/amuerta/screenshots/screenshot_036[]
+image::/home/amuerta/screenshots/screenshot_037[]
+
+Після чого був виконаний перший комміт.
+
+image::/home/amuerta/screenshots/screenshot_038[]
+
+=== 2. Веріфікація коммітів
+
+Тут у мене викникли якісь проблеми з тим що Github не хотів давати статус "Верифіковано".
+Я оновив ключ та перевірив налашутвання але все одно щось було не так.
+В кінці-кінців Я зрозумів що для верифікації потрбіно окремо надавати ключ, після чого все запрацювало як треба.
+
+image::/home/amuerta/screenshots/screenshot_039[]
+image::/home/amuerta/screenshots/screenshot_040[]
+
+=== 3. Колаборатори
+
+Далі Я додав знайомого як колаборатора, але він зі мною не виконував роботу так як він не з університету та не користується подібними технологіями.
+
+image::/home/amuerta/screenshots/screenshot_041[]
+image::/home/amuerta/screenshots/screenshot_042[]
+
+=== 4. Налаштування безпечного репозиторію.
+
+Було виконано налаштування відповідно таблиці в умові завдання. Я не звернув увагу не те що потрібно використовувати стару ("классичну") секцію налаштувань, але переметрим були фактично ідентичні до нової секції. 
+
+image::/home/amuerta/screenshots/screenshot_043[]
+image::/home/amuerta/screenshots/screenshot_044[]
+image::/home/amuerta/screenshots/screenshot_045[]
+image::/home/amuerta/screenshots/screenshot_046[]
+image::/home/amuerta/screenshots/screenshot_047[]
+
+=== 5. Проблема та Запит на зміну (Issue & Pull Request)
+
+Було створено Іssue з подальшим PR для вирішення проблеми.
+Необхідно звернути увагу на те що Я не має змогу як автор PR його верифікувати, тому в цій роботі Я його просто відмінив.
+
+image::/home/amuerta/screenshots/screenshot_048[]
+image::/home/amuerta/screenshots/screenshot_049[]
+image::/home/amuerta/screenshots/screenshot_050[]
+image::/home/amuerta/screenshots/screenshot_051[]
+image::/home/amuerta/screenshots/screenshot_052[]
+image::/home/amuerta/screenshots/screenshot_053[]
+image::/home/amuerta/screenshots/screenshot_054[]
+image::/home/amuerta/screenshots/screenshot_055[]
+
+=== 6. Імпостор
+
+За умовою потрібно було створити пустий репозиторій без налаштувань та спробувати зробити комміт від чужого імені.
+
+Я ніколи не цікавився можливостями команди `commit` в `git` і для мене було новиною що GitHub в стандратному налашутванні дозволяє ассоціювати будь кого з коммітом без перевірки на пароль. Це дуже корисна інформація для мене щоб в майбутньому унинути проблем з можливими злоувмисниками!
+
+image::/home/amuerta/screenshots/screenshot_056[]
+image::/home/amuerta/screenshots/screenshot_057[]
+image::/home/amuerta/screenshots/screenshot_058[]
+image::/home/amuerta/screenshots/screenshot_059[]

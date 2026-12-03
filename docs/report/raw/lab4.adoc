@@ -1,0 +1,159 @@
+:source-highlighter: rouge
+
+= Лабораторна робота 4
+
+== Інформація
+
+. **Роботу виконав студент ІПЗм-26 Шпак. М. Р.**
+. Нікнейм на Github - "amuerta"
+
+== Постанова задачі
+
+. Вступ.
+. Виконання.
+
+NOTE: Так як ці лабораторні були орієнтовані на створення якогось проекту в кінці за варіантом то їх структура потребувала б написання проекту, але в міру потребу частково виконання робіт через малу кількість годин світла то роботи були виконані в стилі "демонстаційного" проекту. Тобто створений проект не вирішує ніяких проблеми і не має точно-описаних вимог, та існує виключно для практики використання ПЗ для тестування та менеджменту проектів (git). Це повідомлення дубльовано в кожному звіті.
+
+IMPORTANT: Мені не було з ким виконувати парну частину завдання, а налаштування репозиторію вимагають 1 колаборатора для затверження PR. https://github.com/orgs/community/discussions/6292[GITHUB НЕ ДОЗВОЛЯЄ ДАВАТИ ЗГОДУ НА MERGE ЯКЩО ВИ Є АВТОР, НАВІСТЬ ЯКЩО ВИ ВЛАСНИК РЕПОЗИТОРІЮ]. Щоб не змінювати наалштування я просто залишив гілки як є, їх можна переглянути для кожної ЛБ.
+
+== Вступ
+
+Через конкретну вимогу використання інстурментарію для інфраструктури на Python Я не мав бажання шукати аналог для Lua - тому виконав роботу відповідно інструкції, з поправками на свій варіант та нову версію ПЗ що може мати інший API при написанні скриптів від наданих в інструкції.
+
+За умовою було вказано що потрібно створити вигадане АРІ за темою роботи, за моєю темою "Компанія доставки в космос" я створив простий Python скрипт який виконує роль сервера та відповідає на запити.
+
+[source,py]
+----
+def calculate_shipping(weight, destination, express=False):
+    if weight <= 0:
+        raise ValueError("Weight must be positive")
+
+    if destination == "orbit":
+        cost = 5 + weight * 2
+    elif destination == "mars":
+        if express:
+            raise ValueError("International express is unavailable")
+        cost = 15 + weight * 5
+    else:
+        raise ValueError("Invalid destination")
+
+    if express:
+        cost *= 1.5
+
+    return round(cost, 2)
+----
+
+[source,py]
+----
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+from shipping import calculate_shipping
+
+app = FastAPI()
+
+
+class ShippingRequest(BaseModel):
+    weight: float = Field(gt=0, le=50)
+    destination: Literal["orbit", "mars"]
+    express: bool = False
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.post("/shipping")
+def shipping(request: ShippingRequest):
+    try:
+        cost = calculate_shipping(
+            request.weight,
+            request.destination,
+            request.express
+        )
+        return {"shipping_cost": cost}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+----
+ 
+Далі виконано тестування API через `pytest`, `mutmut` та API Інспектор `uvicorn`.
+
+Для стресс тесту стрессо-стікості API через K6 написно скрипт для тестування на JS.
+Цифри в скрипті були збільшені мною вручну до моменту коли тест не був пройдений.
+Результати збережені в `perf/result<N>.txt`.
+
+
+[source,js]
+----
+import http from 'k6/http';
+import { check } from 'k6';
+
+export const options = {
+    stages: [
+        { duration: '10s', target: 10 },
+        { duration: '30s', target: 10 },
+        { duration: '10s', target: 50 },
+        { duration: '30s', target: 50 },
+        { duration: '10s', target: 0 },
+    ],
+    thresholds: {
+        http_req_duration: ['p(95)<500'],
+        http_req_failed: ['rate<0.01'],
+    },
+};
+
+export default function () {
+    const destinations = ['orbit', 'mars'];
+
+    const destination = destinations[__VU % 2];
+
+    const response = http.post(
+        'http://localhost:8000/shipping',
+        JSON.stringify({
+            weight: 2,
+            destination: destination,
+        }),
+        { headers: { 'Content-Type': 'application/json' } }
+    );
+
+    check(response, {
+        'status is 200': (r) => r.status === 200,
+    });
+}
+----
+
+
+**Усі тести та скрипти можна знайти в репозиторії на github у відповідній гілці до цієї ЛБ.**
+
+
+== Виконання
+
+
+image::/home/amuerta/screenshots/screenshot_179[]
+image::/home/amuerta/screenshots/screenshot_180[]
+image::/home/amuerta/screenshots/screenshot_181[]
+image::/home/amuerta/screenshots/screenshot_182[]
+image::/home/amuerta/screenshots/screenshot_183[]
+image::/home/amuerta/screenshots/screenshot_184[]
+image::/home/amuerta/screenshots/screenshot_185[]
+image::/home/amuerta/screenshots/screenshot_186[]
+image::/home/amuerta/screenshots/screenshot_187[]
+image::/home/amuerta/screenshots/screenshot_188[]
+image::/home/amuerta/screenshots/screenshot_189[]
+image::/home/amuerta/screenshots/screenshot_190[]
+
+image::/home/amuerta/screenshots/screenshot_191[]
+image::/home/amuerta/screenshots/screenshot_192[]
+image::/home/amuerta/screenshots/screenshot_193[]
+
+image::/home/amuerta/screenshots/screenshot_194[]
+image::/home/amuerta/screenshots/screenshot_195[]
+image::/home/amuerta/screenshots/screenshot_196[]
+image::/home/amuerta/screenshots/screenshot_197[]
+
+image::/home/amuerta/screenshots/screenshot_198[]
+image::/home/amuerta/screenshots/screenshot_199[]
+image::/home/amuerta/screenshots/screenshot_200[]
